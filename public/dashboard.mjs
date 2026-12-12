@@ -22,6 +22,7 @@ function persist(){if(scope!=='demo'||!state)return;try{localStorage.setItem(KEY
 function route(){
   const requested=location.hash.slice(1)||'home';
   current=['home','wardrobe','consult','history','profile'].includes(requested)?requested:'home';
+  document.querySelector('.app-shell').dataset.activePage=current;
   document.querySelectorAll('[data-page]').forEach(el=>el.hidden=!data||el.dataset.page!==current);
   document.querySelectorAll('[data-nav]').forEach(el=>{const active=el.dataset.nav===current;el.classList.toggle('active',active);if(active)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');});
   $('breadcrumb-title').textContent=({home:'Dashboard',wardrobe:'Wardrobe',consult:'Styling',history:'Archive',profile:'My profile'})[current];
