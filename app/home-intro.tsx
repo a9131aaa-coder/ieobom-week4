@@ -3,9 +3,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import styles from './home-intro.module.css';
 
-const seenKey = 'ieobom-home-intro-seen';
+const seenKey = 'ieobom-home-intro-v2-seen';
 const startupLimit = 1500;
-const playbackLimit = 5500;
+const playbackLimit = 10000;
 const fadeDuration = 220;
 
 function canShowIntro() {
@@ -94,8 +94,8 @@ export default function HomeIntro() {
       <video
         ref={videoRef}
         className={styles.video}
-        src="/intro/wardrobe-intro.mp4"
-        poster="/intro/wardrobe-intro-poster.jpg"
+        src="/intro/ieobom-opening.mp4"
+        poster="/intro/ieobom-opening-poster.jpg"
         muted
         autoPlay
         playsInline
